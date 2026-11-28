@@ -184,6 +184,18 @@
         transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
+      /* Scale up wide raised-arms portrait (#3) on mobile to match other nominees */
+      @media (max-width: 767px) {
+        .portrait-stage .portrait-wide-mobile {
+          height: 282px;
+          max-height: none;
+          max-width: none;
+          width: auto;
+          flex-shrink: 0;
+          transform: translateX(1.8%);
+        }
+      }
+
       /* Cover Graphic: Seamless Kinetic Text Glide Toward Stationary Futsal Ball */
       .cover-layer {
         position: absolute;
@@ -526,6 +538,7 @@
             position: 'Pivo',
             club: 'Thái Sơn Bắc',
             portrait: '/assets/aistudio/3-_Nguyen_Da_Hai_e4776ea3.png',
+            portraitClass: 'portrait-wide-mobile',
             achievements: [
               { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
               { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
@@ -791,7 +804,7 @@
                           alt="Chân dung ứng viên số ${player.id} ${player.name}"
                           referrerpolicy="no-referrer"
                           loading="lazy"
-                          class="portrait-img relative z-10 max-h-[268px] w-auto max-w-full object-contain object-bottom select-none"
+                          class="portrait-img ${player.portraitClass || ''} relative z-10 max-h-[268px] w-auto max-w-full object-contain object-bottom select-none"
                           data-portrait-fallback="${getInitials(player.name)}"
                         />
                       </div>
