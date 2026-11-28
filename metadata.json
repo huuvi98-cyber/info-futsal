@@ -1,0 +1,6 @@
+{
+  "name": "Đề Cử Quả Bóng Vàng Futsal Việt Nam 2026",
+  "description": "Đồ họa chuyên đề và hồ sơ tương tác 10 ứng viên hạng mục Quả bóng vàng Futsal Việt Nam 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đề Cử Quả Bóng Vàng Futsal Việt Nam 2026</title>
+    <meta
+      name="description"
+      content="Đồ họa thẻ lật 10 ứng viên hạng mục Quả bóng vàng Futsal Việt Nam 2026."
+    />
+    <meta property="og:title" content="Đề Cử Quả Bóng Vàng Futsal Việt Nam 2026" />
+    <meta
+      property="og:description"
+      content="Đồ họa thẻ lật 10 ứng viên hạng mục Quả bóng vàng Futsal Việt Nam 2026."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: Barlow Condensed (athletic display) + Be Vietnam Pro (crisp Vietnamese sans with clean undotted zero) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Barlow Condensed"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+              sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              court: {
+                50: '#F2F8FD',
+                100: '#E1EFFA',
+                200: '#C3DEF5',
+                500: '#0088CE',
+                600: '#0068B5',
+                700: '#00518F',
+                800: '#083A6B',
+                900: '#0A2540',
+              },
+              gold: {
+                100: '#FEF3C7',
+                400: '#F5C419',
+                500: '#E0A800',
+                600: '#B87B00',
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --bg-canvas: #ffffff;
+        --ink-primary: #0f1e32;
+        --court-blue: #0068b5;
+        --court-cyan: #0093d0;
+        --trophy-gold: #f5c419;
+      }
+
+      body {
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        font-feature-settings: 'zero' 0;
+        color: var(--ink-primary);
+        background-color: var(--bg-canvas);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .headline-balance {
+        text-wrap: balance;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .futsal-accent-bar {
+        background: linear-gradient(90deg, #00518f 0%, #0077c8 50%, #00a2df 80%, #f5c419 100%);
+      }
+
+      /* 3D Flip Card Architecture */
+      .flip-card {
+        perspective: 1200px;
+        height: 505px;
+        cursor: pointer;
+      }
+
+      .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .flip-card:hover .flip-card-inner {
+        transform: translateY(-3px);
+      }
+
+      .flip-card.is-flipped .flip-card-inner,
+      .flip-card.is-flipped:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .flip-card-face {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 0.875rem;
+        overflow: hidden;
+      }
+
+      .flip-card-back {
+        transform: rotateY(180deg);
+        background: linear-gradient(155deg, #0a2540 0%, #004782 62%, #0062ab 100%);
+      }
+
+      /* Diagonal court stage behind transparent PNG portraits */
+      .portrait-stage {
+        position: relative;
+        background: linear-gradient(164deg, #f6fafe 0%, #e7f3fc 60%, #0073c4 60.4%, #004f8c 100%);
+      }
+
+      .portrait-img {
+        filter: drop-shadow(0 10px 16px rgba(10, 37, 64, 0.24));
+        transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .flip-card:hover .portrait-img {
+        transform: scale(1.035);
+      }
+
+      /* Cover Graphic: Seamless Kinetic Text Glide Toward Stationary Futsal Ball */
+      .cover-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* Layer 1 (Stationary): Futsal ball, 100% unbroken speed lines, shards, and blue court */
+      .cover-layer-static {
+        z-index: 10;
+        clip-path: polygon(
+          54.5% 0%,
+          100% 0%,
+          100% 100%,
+          20% 100%,
+          42.2% 70.5%,
+          51.5% 63%,
+          57.7% 56.4%,
+          57.7% 45.2%,
+          38.05% 54.6%,
+          38.05% 45.2%,
+          54.5% 31.8%
+        );
+      }
+
+      /* Layer 2 (Gliding): Title text & silhouettes gliding along the exact speed-line diagonal */
+      .cover-layer-text {
+        z-index: 20;
+        mix-blend-mode: multiply;
+        clip-path: polygon(
+          0% 0%,
+          54.5% 0%,
+          54.5% 31.8%,
+          38.05% 45.2%,
+          38.05% 54.6%,
+          57.7% 45.2%,
+          57.7% 56.4%,
+          51.5% 63%,
+          42.2% 70.5%,
+          20% 100%,
+          0% 100%
+        );
+        will-change: transform, opacity;
+      }
+
+      .cover-anim-active .cover-layer-text {
+        animation: textGlideToBall 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      @keyframes textGlideToBall {
+        0% {
+          transform: translate3d(-18%, 13.08%, 0);
+          opacity: 0;
+        }
+        6% {
+          opacity: 1;
+        }
+        28% {
+          transform: translate3d(0%, 0%, 0);
+          opacity: 1;
+        }
+        88% {
+          transform: translate3d(0%, 0%, 0);
+          opacity: 1;
+        }
+        95% {
+          transform: translate3d(0%, 0%, 0);
+          opacity: 0;
+        }
+        100% {
+          transform: translate3d(-18%, 13.08%, 0);
+          opacity: 0;
+        }
+      }
+
+      /* Accessible focus ring */
+      :focus-visible {
+        outline: 2px solid #0068b5;
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flip-card-inner,
+        .portrait-img {
+          transition: none !important;
+        }
+        .flip-card:hover .flip-card-inner,
+        .flip-card:hover .portrait-img {
+          transform: none !important;
+        }
+        .cover-anim-active .cover-layer-text {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-court-50/40 text-slate-900 selection:bg-court-100 selection:text-court-900">
+    <!-- Cover Graphic Header -->
+    <header class="bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6 sm:pt-8 sm:pb-8">
+        <figure class="w-full">
+          <div
+            id="cover-frame"
+            class="cover-anim-active relative w-full aspect-[1902/1072] rounded-2xl overflow-hidden border border-slate-200 bg-white cursor-pointer"
+            title="Nhấn để phát lại hiệu ứng bìa"
+          >
+            <!-- Layer 1: Stationary Futsal Ball, Unbroken Speed Lines & Blue Court -->
+            <img
+              src="/assets/aistudio/Ung_vien_QBV_2026-Futsal-bia_059ecc5e.jpg"
+              alt=""
+              aria-hidden="true"
+              referrerpolicy="no-referrer"
+              class="cover-layer cover-layer-static"
+            />
+            <!-- Layer 2: Gliding Title Text (slides diagonally up-right toward the ball) -->
+            <img
+              id="cover-img"
+              src="/assets/aistudio/Ung_vien_QBV_2026-Futsal-bia_059ecc5e.jpg"
+              alt="Ảnh bìa chính thức Ứng viên Quả bóng vàng Việt Nam 2026 hạng mục Futsal"
+              referrerpolicy="no-referrer"
+              class="cover-layer cover-layer-text"
+            />
+
+            <!-- Fallback cover if image fails to load -->
+            <div
+              id="cover-fallback"
+              class="hidden absolute inset-0 z-40 bg-gradient-to-br from-white via-court-50 to-court-100 p-8 sm:p-12 flex flex-col justify-between"
+            >
+              <div class="text-xs font-semibold text-court-700">
+                Giải thưởng Quả bóng vàng Việt Nam 2026 · Hạng mục Futsal
+              </div>
+              <div>
+                <p class="font-display italic font-extrabold text-4xl sm:text-6xl text-court-600 leading-none">
+                  ỨNG VIÊN QUẢ BÓNG VÀNG VIỆT NAM 2026
+                </p>
+                <p class="font-display italic font-extrabold text-3xl sm:text-5xl text-court-500 mt-2">
+                  FUTSAL
+                </p>
+              </div>
+              <div class="h-2 w-full futsal-accent-bar rounded-full"></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </header>
+
+    <main>
+      <!-- Flip Cards Roster Section -->
+      <section id="ung-vien" class="py-8 sm:py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Section Heading -->
+          <div class="mb-6">
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-court-700 headline-balance">
+              ĐỀ CỬ HẠNG MỤC QUẢ BÓNG VÀNG FUTSAL
+            </h1>
+          </div>
+
+          <!-- Compact Filter & Search Bar -->
+          <div class="bg-white border border-slate-200 rounded-xl p-4 mb-8 space-y-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <!-- Club Filters -->
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo câu lạc bộ">
+                <button
+                  type="button"
+                  data-filter-club="all"
+                  class="club-tab px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 bg-court-600 text-white"
+                >
+                  Tất cả CLB (10)
+                </button>
+                <button
+                  type="button"
+                  data-filter-club="Thái Sơn Bắc"
+                  class="club-tab px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 bg-white text-slate-700 border border-slate-200 hover:border-court-500"
+                >
+                  Thái Sơn Bắc (5)
+                </button>
+                <button
+                  type="button"
+                  data-filter-club="Thái Sơn Nam TPHCM"
+                  class="club-tab px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 bg-white text-slate-700 border border-slate-200 hover:border-court-500"
+                >
+                  Thái Sơn Nam TPHCM (4)
+                </button>
+                <button
+                  type="button"
+                  data-filter-club="Sahako"
+                  class="club-tab px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 bg-white text-slate-700 border border-slate-200 hover:border-court-500"
+                >
+                  Sahako (1)
+                </button>
+              </div>
+
+              <!-- Search Input -->
+              <div class="relative w-full lg:w-64">
+                <label for="search-input" class="sr-only">Tìm kiếm tên ứng viên hoặc thành tích</label>
+                <svg
+                  class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="9" r="6" />
+                  <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+                </svg>
+                <input
+                  id="search-input"
+                  type="search"
+                  placeholder="Tìm tên cầu thủ, thành tích..."
+                  class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:border-court-600"
+                />
+              </div>
+            </div>
+
+            <!-- Position Filter & Sort -->
+            <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo vị trí">
+                <span class="text-xs font-medium text-slate-500 mr-1">Vị trí:</span>
+                <button
+                  type="button"
+                  data-filter-pos="all"
+                  class="pos-tab px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 bg-slate-900 text-white"
+                >
+                  Mọi vị trí
+                </button>
+                <button
+                  type="button"
+                  data-filter-pos="Ala"
+                  class="pos-tab px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 bg-white text-slate-700 border border-slate-200 hover:border-slate-400"
+                >
+                  Ala (5)
+                </button>
+                <button
+                  type="button"
+                  data-filter-pos="Pivo"
+                  class="pos-tab px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 bg-white text-slate-700 border border-slate-200 hover:border-slate-400"
+                >
+                  Pivo (2)
+                </button>
+                <button
+                  type="button"
+                  data-filter-pos="Thủ môn"
+                  class="pos-tab px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 bg-white text-slate-700 border border-slate-200 hover:border-slate-400"
+                >
+                  Thủ môn (2)
+                </button>
+                <button
+                  type="button"
+                  data-filter-pos="Fixo"
+                  class="pos-tab px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 bg-white text-slate-700 border border-slate-200 hover:border-slate-400"
+                >
+                  Fixo (1)
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label for="sort-select" class="text-xs font-medium text-slate-500 whitespace-nowrap">Sắp xếp:</label>
+                <select
+                  id="sort-select"
+                  class="text-xs font-semibold bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-slate-800"
+                >
+                  <option value="order">Thứ tự đề cử (1–10)</option>
+                  <option value="youngest">Trẻ nhất trước</option>
+                  <option value="oldest">Kinh nghiệm nhất trước</option>
+                  <option value="honors">Nhiều thành tích nhất</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Flip Cards Grid -->
+          <div
+            id="flip-cards-grid"
+            class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+            aria-live="polite"
+          ></div>
+
+          <!-- Empty State -->
+          <div
+            id="empty-state"
+            class="hidden py-14 text-center border border-dashed border-slate-300 rounded-xl bg-white"
+          >
+            <p class="font-display font-bold text-2xl text-slate-800">Không tìm thấy ứng viên phù hợp</p>
+            <p class="mt-1 text-sm text-slate-500">Thử thay đổi bộ lọc câu lạc bộ, vị trí hoặc từ khóa tìm kiếm.</p>
+            <button
+              type="button"
+              id="reset-all-filters-btn"
+              class="mt-4 px-4 py-2 text-xs font-semibold text-white bg-court-600 hover:bg-court-700 rounded-lg transition-colors"
+            >
+              Đặt lại bộ lọc
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Vanilla JavaScript -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const NOMINEES = [
+          {
+            id: 1,
+            name: 'Vũ Ngọc Ánh',
+            birthYear: 2004,
+            position: 'Ala',
+            club: 'Thái Sơn Bắc',
+            portrait: '/assets/aistudio/1-_Vu_Ngoc_Anh_a3462e75.png',
+            achievements: [
+              { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Vô địch Giải futsal VĐQG 2026', type: 'title' },
+              { text: 'Vô địch Futsal Cúp quốc gia 2026', type: 'title' },
+            ],
+          },
+          {
+            id: 2,
+            name: 'Trịnh Công Đại',
+            birthYear: 2005,
+            position: 'Ala',
+            club: 'Thái Sơn Bắc',
+            portrait: '/assets/aistudio/2-_Trinh_Cong_Dai_547d835c.png',
+            achievements: [
+              { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Vô địch Giải futsal VĐQG 2026', type: 'title' },
+              { text: 'Vô địch Futsal Cúp quốc gia 2026', type: 'title' },
+            ],
+          },
+          {
+            id: 3,
+            name: 'Nguyễn Đa Hải',
+            birthYear: 2005,
+            position: 'Pivo',
+            club: 'Thái Sơn Bắc',
+            portrait: '/assets/aistudio/3-_Nguyen_Da_Hai_e4776ea3.png',
+            achievements: [
+              { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Vô địch Giải futsal VĐQG 2026', type: 'title' },
+              { text: 'Vô địch Futsal Cúp quốc gia 2026', type: 'title' },
+              { text: 'Cầu thủ xuất sắc nhất Futsal Cúp quốc gia 2026', type: 'individual' },
+              { text: 'Đồng Vua phá lưới Futsal Cúp quốc gia 2026', type: 'individual' },
+            ],
+          },
+          {
+            id: 4,
+            name: 'Trần Thái Huy',
+            birthYear: 1995,
+            position: 'Ala',
+            club: 'Thái Sơn Nam TPHCM',
+            portrait: '/assets/aistudio/4-_Tran_Thai_Huy_c767bf4d.png',
+            achievements: [
+              { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Á quân Giải futsal VĐQG 2026', type: 'domestic' },
+              { text: 'Hạng 3 Futsal Cúp quốc gia 2026', type: 'domestic' },
+            ],
+          },
+          {
+            id: 5,
+            name: 'Nhan Gia Hưng',
+            birthYear: 2002,
+            position: 'Fixo',
+            club: 'Thái Sơn Nam TPHCM',
+            portrait: '/assets/aistudio/5-Nhan_Gia_Hung_c3d097c9.png',
+            achievements: [
+              { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Á quân Giải futsal VĐQG 2026', type: 'domestic' },
+              { text: 'Hạng 3 Futsal Cúp quốc gia 2026', type: 'domestic' },
+            ],
+          },
+          {
+            id: 6,
+            name: 'Châu Đoàn Phát',
+            birthYear: 1999,
+            position: 'Ala',
+            club: 'Thái Sơn Nam TPHCM',
+            portrait: '/assets/aistudio/6-_Chau_Doan_Phat_8815b212.png',
+            achievements: [
+              { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Á quân Giải futsal VĐQG 2026', type: 'domestic' },
+              { text: 'Hạng 3 Futsal Cúp quốc gia 2026', type: 'domestic' },
+            ],
+          },
+          {
+            id: 7,
+            name: 'Nguyễn Thịnh Phát',
+            birthYear: 1997,
+            position: 'Pivo',
+            club: 'Thái Sơn Nam TPHCM',
+            portrait: '/assets/aistudio/7-_Nguyen_Thinh_Phat_44b91a58.png',
+            achievements: [
+              { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Á quân Giải futsal VĐQG 2026', type: 'domestic' },
+              { text: 'Hạng 3 Futsal Cúp quốc gia 2026', type: 'domestic' },
+            ],
+          },
+          {
+            id: 8,
+            name: 'Đoàn Minh Quang',
+            birthYear: 1995,
+            position: 'Thủ môn',
+            club: 'Sahako',
+            portrait: '/assets/aistudio/8-_Doan_Minh_Quang_f79dcf19.png',
+            achievements: [
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal VĐQG 2026', type: 'domestic' },
+              { text: 'Thủ môn xuất sắc nhất Giải futsal VĐQG 2026', type: 'individual' },
+              { text: 'Á quân Futsal Cúp quốc gia 2026', type: 'domestic' },
+            ],
+          },
+          {
+            id: 9,
+            name: 'Từ Minh Quang',
+            birthYear: 1998,
+            position: 'Ala',
+            club: 'Thái Sơn Bắc',
+            portrait: '/assets/aistudio/9-_Tu_Minh_Quang_a0b1b756.png',
+            achievements: [
+              { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Vô địch Giải futsal VĐQG 2026', type: 'title' },
+              { text: 'Cầu thủ xuất sắc nhất Giải futsal VĐQG 2026', type: 'individual' },
+              { text: 'Vô địch Futsal Cúp quốc gia 2026', type: 'title' },
+            ],
+          },
+          {
+            id: 10,
+            name: 'Phạm Văn Tú',
+            birthYear: 1997,
+            position: 'Thủ môn',
+            club: 'Thái Sơn Bắc',
+            portrait: '/assets/aistudio/10-Pham_van_Tu_5df04832.png',
+            achievements: [
+              { text: 'Tứ kết Giải futsal châu Á 2026', type: 'international' },
+              { text: 'Hạng 3 Giải futsal Đông Nam Á 2026', type: 'international' },
+              { text: 'Vô địch Giải futsal VĐQG 2026', type: 'title' },
+              { text: 'Vô địch Futsal Cúp quốc gia 2026', type: 'title' },
+              { text: 'Thủ môn xuất sắc nhất Futsal Cúp quốc gia 2026', type: 'individual' },
+            ],
+          },
+        ];
+
+        const state = {
+          club: 'all',
+          position: 'all',
+          search: '',
+          sort: 'order',
+          flippedIds: new Set(),
+        };
+
+        // DOM references
+        const coverImg = document.getElementById('cover-img');
+        const coverFallback = document.getElementById('cover-fallback');
+        const gridEl = document.getElementById('flip-cards-grid');
+        const emptyStateEl = document.getElementById('empty-state');
+
+        const clubTabs = document.querySelectorAll('.club-tab');
+        const posTabs = document.querySelectorAll('.pos-tab');
+        const searchInput = document.getElementById('search-input');
+        const sortSelect = document.getElementById('sort-select');
+        const resetAllFiltersBtn = document.getElementById('reset-all-filters-btn');
+
+        const coverFrame = document.getElementById('cover-frame');
+        if (coverImg && coverFallback && coverFrame) {
+          coverImg.addEventListener('error', () => {
+            coverFrame.querySelectorAll('.cover-layer, svg').forEach((el) => el.classList.add('hidden'));
+            coverFallback.classList.remove('hidden');
+          });
+          coverFrame.addEventListener('click', () => {
+            coverFrame.classList.remove('cover-anim-active');
+            void coverFrame.offsetWidth;
+            coverFrame.classList.add('cover-anim-active');
+          });
+        }
+
+        function getInitials(fullName) {
+          const parts = fullName.trim().split(/\s+/);
+          if (parts.length < 2) return fullName.slice(0, 2).toUpperCase();
+          return (parts[parts.length - 2][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function getIndividualCount(player) {
+          return player.achievements.filter((a) => a.type === 'individual').length;
+        }
+
+        function getFilteredNominees() {
+          const q = state.search.trim().toLowerCase();
+          const list = NOMINEES.filter((n) => {
+            if (state.club !== 'all' && n.club !== state.club) return false;
+            if (state.position !== 'all' && n.position !== state.position) return false;
+            if (q) {
+              const hay = [
+                n.name,
+                n.club,
+                n.position,
+                String(n.birthYear),
+                ...n.achievements.map((a) => a.text),
+              ]
+                .join(' ')
+                .toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+          if (state.sort === 'youngest') {
+            list.sort((a, b) => b.birthYear - a.birthYear || a.id - b.id);
+          } else if (state.sort === 'oldest') {
+            list.sort((a, b) => a.birthYear - b.birthYear || a.id - b.id);
+          } else if (state.sort === 'honors') {
+            list.sort(
+              (a, b) =>
+                b.achievements.length - a.achievements.length ||
+                getIndividualCount(b) - getIndividualCount(a) ||
+                a.id - b.id
+            );
+          } else {
+            list.sort((a, b) => a.id - b.id);
+          }
+
+          return list;
+        }
+
+        function renderCards() {
+          const list = getFilteredNominees();
+
+          if (list.length === 0) {
+            gridEl.innerHTML = '';
+            emptyStateEl.classList.remove('hidden');
+            return;
+          }
+
+          emptyStateEl.classList.add('hidden');
+          gridEl.innerHTML = list
+            .map((player) => {
+              const isFlipped = state.flippedIds.has(player.id);
+              const achievementsHtml = player.achievements
+                .map((item) => {
+                  const isIndividual = item.type === 'individual';
+                  const isTitle = item.type === 'title';
+
+                  return `
+                    <li class="py-2 border-b border-white/20 last:border-b-0">
+                      <div class="text-sm leading-snug text-white ${
+                        isIndividual || isTitle ? 'font-semibold' : 'font-normal'
+                      }">
+                        ${item.text}
+                      </div>
+                      ${
+                        isIndividual
+                          ? '<div class="mt-0.5 text-[11px] font-medium text-white/80">Danh hiệu cá nhân</div>'
+                          : ''
+                      }
+                    </li>
+                  `;
+                })
+                .join('');
+
+              return `
+                <article
+                  class="flip-card ${isFlipped ? 'is-flipped' : ''}"
+                  data-card-id="${player.id}"
+                  tabindex="0"
+                  role="button"
+                  aria-pressed="${isFlipped ? 'true' : 'false'}"
+                  aria-label="Ứng viên số ${player.id}: ${player.name}. Nhấn để lật xem thành tích 2026."
+                >
+                  <div class="flip-card-inner">
+                    <!-- MẶT TRƯỚC: Chân dung, Số thứ tự, Tên, Sinh năm, Vị trí, CLB -->
+                    <div class="flip-card-face bg-white border border-slate-200 flex flex-col">
+                      <!-- Portrait Visual Stage -->
+                      <div class="portrait-stage h-[284px] w-full overflow-hidden flex items-end justify-center px-4 pt-4">
+                        <!-- Subtle Futsal Court Arc Motif -->
+                        <svg
+                          class="absolute inset-0 w-full h-full pointer-events-none opacity-25"
+                          viewBox="0 0 360 284"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <circle cx="310" cy="252" r="110" stroke="#FFFFFF" stroke-width="2" />
+                          <circle cx="310" cy="252" r="56" stroke="#F5C419" stroke-width="1.5" />
+                        </svg>
+
+                        <!-- Prominent Index Number (1, 2, 3...) -->
+                        <div class="absolute top-3.5 left-4 z-10 flex items-baseline gap-1">
+                          <span class="font-display italic font-extrabold text-5xl leading-none text-court-600 tabular-nums select-none">
+                            ${player.id}
+                          </span>
+                        </div>
+
+                        <!-- Cutout Portrait Image -->
+                        <img
+                          src="${player.portrait}"
+                          alt="Chân dung ứng viên số ${player.id} ${player.name}"
+                          referrerpolicy="no-referrer"
+                          loading="lazy"
+                          class="portrait-img relative z-10 max-h-[268px] w-auto max-w-full object-contain object-bottom select-none"
+                          data-portrait-fallback="${getInitials(player.name)}"
+                        />
+                      </div>
+
+                      <!-- Accent Strip -->
+                      <div class="h-1 w-full futsal-accent-bar shrink-0" aria-hidden="true"></div>
+
+                      <!-- Player Info Panel -->
+                      <div class="flex-1 p-5 flex flex-col justify-between bg-white">
+                        <div>
+                          <h2 class="font-display font-extrabold text-[1.75rem] leading-tight text-court-600">
+                            ${player.name}
+                          </h2>
+
+                          <dl class="mt-3 grid grid-cols-12 gap-x-2 gap-y-2 border-t border-slate-100 pt-3">
+                            <div class="col-span-3">
+                              <dt class="text-[11px] text-slate-500 font-medium">Sinh năm</dt>
+                              <dd class="mt-0.5 text-[13.5px] font-bold text-slate-900 tabular-nums">${player.birthYear}</dd>
+                            </div>
+                            <div class="col-span-3">
+                              <dt class="text-[11px] text-slate-500 font-medium">Vị trí</dt>
+                              <dd class="mt-0.5 text-[13.5px] font-bold text-court-700">${player.position}</dd>
+                            </div>
+                            <div class="col-span-6">
+                              <dt class="text-[11px] text-slate-500 font-medium">CLB</dt>
+                              <dd class="mt-0.5 text-[13.5px] font-bold text-slate-900">${player.club}</dd>
+                            </div>
+                          </dl>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-court-600 font-semibold">
+                          <span>Xem thành tích đạt được</span>
+                          <svg
+                            class="w-4 h-4 shrink-0"
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 10a6 6 0 0 1 10.5-4M16 6V3m0 3h-3" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M16 10a6 6 0 0 1-10.5 4M4 14v3m0-3h3" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- MẶT SAU: Các thành tích đạt được -->
+                    <div class="flip-card-face flip-card-back border border-court-800 text-white p-6 flex flex-col justify-between">
+                      <div class="flex-1 min-h-0 flex flex-col">
+                        <div class="pb-3 border-b border-white/25 shrink-0">
+                          <h2 class="font-display font-extrabold text-[1.75rem] leading-tight text-white">
+                            ${player.name}
+                          </h2>
+                        </div>
+
+                        <div class="mt-4 flex-1 min-h-0 overflow-y-auto pr-1">
+                          <div class="text-xs font-semibold text-white/90 tracking-wide mb-2">
+                            Thành tích đạt được năm 2026
+                          </div>
+                          <ul>${achievementsHtml}</ul>
+                        </div>
+                      </div>
+
+                      <div class="pt-3 mt-2 border-t border-white/25 flex items-center justify-between text-xs text-white font-semibold shrink-0">
+                        <span>Lật về mặt trước</span>
+                        <svg
+                          class="w-4 h-4 shrink-0"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          aria-hidden="true"
+                        >
+                          <path d="M16 10a6 6 0 0 1-10.5 4M4 14v3m0-3h3" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M4 10a6 6 0 0 1 10.5-4M16 6V3m0 3h-3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          // Attach image error fallback safely for every rendered portrait
+          gridEl.querySelectorAll('img[data-portrait-fallback]').forEach((img) => {
+            img.addEventListener('error', () => {
+              const initials = img.getAttribute('data-portrait-fallback') || '';
+              const fallback = document.createElement('div');
+              fallback.className =
+                'relative z-10 w-28 h-28 mb-12 rounded-full bg-court-700 text-white font-display font-extrabold text-4xl flex items-center justify-center border-2 border-white/70';
+              fallback.textContent = initials;
+              img.replaceWith(fallback);
+            });
+          });
+        }
+
+        function syncFilterUI() {
+          clubTabs.forEach((btn) => {
+            const active = btn.dataset.filterClub === state.club;
+            btn.className = `club-tab px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+              active
+                ? 'bg-court-600 text-white'
+                : 'bg-white text-slate-700 border border-slate-200 hover:border-court-500'
+            }`;
+          });
+
+          posTabs.forEach((btn) => {
+            const active = btn.dataset.filterPos === state.position;
+            btn.className = `pos-tab px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              active
+                ? 'bg-slate-900 text-white'
+                : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-400'
+            }`;
+          });
+
+          sortSelect.value = state.sort;
+        }
+
+        function toggleCardFlip(cardEl) {
+          const id = Number(cardEl.dataset.cardId);
+          if (!id) return;
+          if (state.flippedIds.has(id)) {
+            state.flippedIds.delete(id);
+            cardEl.classList.remove('is-flipped');
+            cardEl.setAttribute('aria-pressed', 'false');
+          } else {
+            state.flippedIds.add(id);
+            cardEl.classList.add('is-flipped');
+            cardEl.setAttribute('aria-pressed', 'true');
+          }
+        }
+
+        // Card Click & Keyboard Flip Events
+        gridEl.addEventListener('click', (e) => {
+          const card = e.target.closest('.flip-card');
+          if (card) {
+            toggleCardFlip(card);
+          }
+        });
+
+        gridEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            const card = e.target.closest('.flip-card');
+            if (card) {
+              e.preventDefault();
+              toggleCardFlip(card);
+            }
+          }
+        });
+
+        // Filter & Sort Listeners
+        clubTabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.club = btn.dataset.filterClub;
+            syncFilterUI();
+            renderCards();
+          });
+        });
+
+        posTabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.position = btn.dataset.filterPos;
+            syncFilterUI();
+            renderCards();
+          });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+          state.search = e.target.value;
+          renderCards();
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+          state.sort = e.target.value;
+          renderCards();
+        });
+
+        resetAllFiltersBtn.addEventListener('click', () => {
+          state.club = 'all';
+          state.position = 'all';
+          state.search = '';
+          state.sort = 'order';
+          searchInput.value = '';
+          syncFilterUI();
+          renderCards();
+        });
+
+        // Initial Render
+        syncFilterUI();
+        renderCards();
+      });
+    </script>
+  </body>
+</html>
