@@ -87,27 +87,37 @@
         background: linear-gradient(90deg, #00518f 0%, #0077c8 50%, #00a2df 80%, #f5c419 100%);
       }
 
-      /* 3D Flip Card Architecture */
+      /* 3D Flip Card Architecture (Mobile Safari / WebKit hardened) */
       .flip-card {
+        -webkit-perspective: 1200px;
         perspective: 1200px;
         height: 505px;
         cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
       }
 
       .flip-card-inner {
         position: relative;
         width: 100%;
         height: 100%;
+        -webkit-transform-style: preserve-3d;
         transform-style: preserve-3d;
         transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .flip-card:hover .flip-card-inner {
-        transform: translateY(-3px);
+      @media (hover: hover) and (pointer: fine) {
+        .flip-card:hover .flip-card-inner {
+          transform: translateY(-3px);
+        }
+
+        .flip-card:hover .portrait-img {
+          transform: scale(1.035);
+        }
       }
 
       .flip-card.is-flipped .flip-card-inner,
       .flip-card.is-flipped:hover .flip-card-inner {
+        -webkit-transform: rotateY(180deg);
         transform: rotateY(180deg);
       }
 
@@ -118,28 +128,60 @@
         height: 100%;
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
+        -webkit-transform-style: flat;
+        transform-style: flat;
         border-radius: 0.875rem;
         overflow: hidden;
       }
 
+      .flip-card-front {
+        -webkit-transform: rotateY(0deg) translateZ(1px);
+        transform: rotateY(0deg) translateZ(1px);
+        z-index: 2;
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity 0ms linear 180ms,
+          visibility 0ms linear 180ms;
+      }
+
       .flip-card-back {
-        transform: rotateY(180deg);
+        -webkit-transform: rotateY(180deg) translateZ(1px);
+        transform: rotateY(180deg) translateZ(1px);
+        z-index: 1;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
         background: linear-gradient(155deg, #0a2540 0%, #004782 62%, #0062ab 100%);
+        transition:
+          opacity 0ms linear 180ms,
+          visibility 0ms linear 180ms;
+      }
+
+      .flip-card.is-flipped .flip-card-front {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .flip-card.is-flipped .flip-card-back {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        z-index: 2;
       }
 
       /* Diagonal court stage behind transparent PNG portraits */
       .portrait-stage {
         position: relative;
+        isolation: isolate;
         background: linear-gradient(164deg, #cae5fa 0%, #b2d8f6 60%, #0073c4 60.4%, #004f8c 100%);
       }
 
       .portrait-img {
         filter: drop-shadow(0 10px 16px rgba(10, 37, 64, 0.24));
         transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .flip-card:hover .portrait-img {
-        transform: scale(1.035);
       }
 
       /* Cover Graphic: Seamless Kinetic Text Glide Toward Stationary Futsal Ball */
@@ -153,28 +195,9 @@
         user-select: none;
       }
 
-      /* Layer 1 (Stationary): Futsal ball, 100% unbroken speed lines, shards, and blue court */
-      .cover-layer-static {
-        z-index: 10;
-        clip-path: polygon(
-          54.5% 0%,
-          100% 0%,
-          100% 100%,
-          20% 100%,
-          42.2% 70.5%,
-          51.5% 63%,
-          57.7% 56.4%,
-          57.7% 45.2%,
-          38.05% 54.6%,
-          38.05% 45.2%,
-          54.5% 31.8%
-        );
-      }
-
-      /* Layer 2 (Gliding): Title text & silhouettes gliding along the exact speed-line diagonal */
+      /* Layer 1 (Gliding, below): Title text & silhouettes gliding along the exact speed-line diagonal */
       .cover-layer-text {
-        z-index: 20;
-        mix-blend-mode: multiply;
+        z-index: 10;
         clip-path: polygon(
           0% 0%,
           54.5% 0%,
@@ -189,6 +212,24 @@
           0% 100%
         );
         will-change: transform, opacity;
+      }
+
+      /* Layer 2 (Stationary, on top): Futsal ball, 100% unbroken speed lines, shards, and blue court */
+      .cover-layer-static {
+        z-index: 20;
+        clip-path: polygon(
+          54.5% 0%,
+          100% 0%,
+          100% 100%,
+          20% 100%,
+          42.2% 70.5%,
+          51.5% 63%,
+          57.7% 56.4%,
+          57.7% 45.2%,
+          38.05% 54.6%,
+          38.05% 45.2%,
+          54.5% 31.8%
+        );
       }
 
       .cover-anim-active .cover-layer-text {
@@ -229,6 +270,8 @@
 
       @media (prefers-reduced-motion: reduce) {
         .flip-card-inner,
+        .flip-card-front,
+        .flip-card-back,
         .portrait-img {
           transition: none !important;
         }
@@ -253,21 +296,21 @@
             class="cover-anim-active relative w-full aspect-[1902/1072] rounded-2xl overflow-hidden border border-slate-200 bg-white cursor-pointer"
             title="Nhấn để phát lại hiệu ứng bìa"
           >
-            <!-- Layer 1: Stationary Futsal Ball, Unbroken Speed Lines & Blue Court -->
-            <img
-              src="/assets/aistudio/Ung_vien_QBV_2026-Futsal-bia_059ecc5e.jpg"
-              alt=""
-              aria-hidden="true"
-              referrerpolicy="no-referrer"
-              class="cover-layer cover-layer-static"
-            />
-            <!-- Layer 2: Gliding Title Text (slides diagonally up-right toward the ball) -->
+            <!-- Layer 1: Gliding Title Text (slides diagonally up-right toward the ball) -->
             <img
               id="cover-img"
               src="/assets/aistudio/Ung_vien_QBV_2026-Futsal-bia_059ecc5e.jpg"
               alt="Ảnh bìa chính thức Ứng viên Quả bóng vàng Việt Nam 2026 hạng mục Futsal"
               referrerpolicy="no-referrer"
               class="cover-layer cover-layer-text"
+            />
+            <!-- Layer 2: Stationary Futsal Ball, Unbroken Speed Lines & Blue Court (cleanly on top) -->
+            <img
+              src="/assets/aistudio/Ung_vien_QBV_2026-Futsal-bia_059ecc5e.jpg"
+              alt=""
+              aria-hidden="true"
+              referrerpolicy="no-referrer"
+              class="cover-layer cover-layer-static"
             />
 
             <!-- Fallback cover if image fails to load -->
@@ -721,7 +764,7 @@
                 >
                   <div class="flip-card-inner">
                     <!-- MẶT TRƯỚC: Chân dung, Số thứ tự, Tên, Sinh năm, Vị trí, CLB -->
-                    <div class="flip-card-face bg-white border border-slate-200 flex flex-col">
+                    <div class="flip-card-face flip-card-front bg-white border border-slate-200 flex flex-col">
                       <!-- Portrait Visual Stage -->
                       <div class="portrait-stage h-[284px] w-full overflow-hidden flex items-end justify-center px-4 pt-4">
                         <!-- Subtle Futsal Court Arc Motif -->
